@@ -13,6 +13,7 @@ require (
 	github.com/joho/godotenv v1.5.1
 	github.com/lib/pq v1.10.9
 	google.golang.org/grpc v1.70.0
+	github.com/SamtendoNetwork/mk7/modmatch
 )
 
 require (
