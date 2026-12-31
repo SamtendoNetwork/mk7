@@ -16,6 +16,12 @@ import (
 	secure "github.com/PretendoNetwork/nex-protocols-go/v2/secure-connection"
 
 	nex_matchmake_extension_common "github.com/PretendoNetwork/mario-kart-7/nex/matchmake-extension/common"
+
+	"github.com/SamtendoNetwork/mk7/modmatch"
+	"context"
+
+	pb "github.com/PretendoNetwork/grpc/go/account"
+	"google.golang.org/grpc/metadata"
 )
 
 func registerCommonSecureServerProtocols() {
@@ -47,4 +53,13 @@ func registerCommonSecureServerProtocols() {
 	// * Mario Kart 7 supports up to 8 communities per player
 	commonMatchmakeExtensionProtocol.PersistentGatheringCreationMax = 8
 	commonMatchmakeExtensionProtocol.CleanupSearchMatchmakeSession = nex_matchmake_extension_common.CleanupSearchMatchmakeSession
+
+	modmatch.Start(matchmakingManager, func(pid uint64) string {
+        ctx := metadata.NewOutgoingContext(context.Background(), globals.GRPCAccountCommonMetadata)
+        u, err := globals.GRPCAccountClient.GetUserData(ctx, &pb.GetUserDataRequest{Pid: uint32(pid)})
+        if err != nil {
+            return ""
+        }
+        return u.Username
+    })
 }
